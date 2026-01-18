@@ -1,6 +1,6 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
-
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Colors } from '@/constants/theme';
@@ -12,9 +12,11 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,//Milyen színű legyen az AKTÍV (kiválasztott) tab ikonja és felirata.
+        //headerShown: true,
         headerShown: false,
         tabBarButton: HapticTab,
+        //headerTitleAlign:'center'
       }}>
       <Tabs.Screen
         name="index"
@@ -24,12 +26,14 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="contact"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Contact Us',
+          //tabBarIcon: ({ color }) => <IconSymbol size={28} name="quick-contacts-mail" color={color} />,
+          tabBarIcon:({color})=><MaterialIcons name="quick-contacts-mail" size={24} color={color} />
         }}
       />
     </Tabs>
   );
 }
+<MaterialIcons name="quick-contacts-mail" size={24} color="black" />
